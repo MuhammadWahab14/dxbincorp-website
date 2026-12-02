@@ -3,6 +3,7 @@
 
 export const SITE = {
   url: 'https://dxbincorp.com',
+  base: '/dxbincorp-website/', // path the site is hosted under (used by the 404 page); use '/' when hosting at a domain root
   phone: '+971 54 722 9600',
   tel: '+971547229600',
   email: 'sarmad@dxbincorp.com',

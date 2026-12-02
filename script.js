@@ -62,7 +62,9 @@
     e.preventDefault();
     var f = e.target, note = $('formNote');
     var val = function (n) { return (f.elements[n].value || '').trim(); };
-    if (!val('name') || !/^\S+@\S+\.\S+$/.test(val('email'))) { note.textContent = 'Please enter your name and a valid email.'; return; }
+    var badName = !val('name'), badEmail = !/^\S+@\S+\.\S+$/.test(val('email'));
+    f.elements.name.setAttribute('aria-invalid', badName); f.elements.email.setAttribute('aria-invalid', badEmail);
+    if (badName || badEmail) { note.textContent = 'Please enter your name and a valid email.'; (badName ? f.elements.name : f.elements.email).focus(); return; }
     var body = 'Name: ' + val('name') + '\nEmail: ' + val('email') + '\nPhone: ' + val('phone') + '\nNeed: ' + val('need') + '\n\n' + val('message');
     note.textContent = 'Opening your email app…';
     window.location.href = 'mailto:sarmad@dxbincorp.com?subject=' + encodeURIComponent('Website enquiry: ' + val('need')) + '&body=' + encodeURIComponent(body);
